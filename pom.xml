@@ -11,8 +11,7 @@
     <description>Final Project – Spring Boot Advanced – May 2024</description>
 
     <properties>
-        <maven.compiler.source>25</maven.compiler.source>
-        <maven.compiler.target>25</maven.compiler.target>
+        <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <java.version>25</java.version>
         <spring-boot.version>4.2.0</spring-boot.version>
