@@ -36,7 +36,7 @@ class LogRepositoryTest {
         List<Log> remainingLogs = logRepository.findAll();
 
         assertThat(remainingLogs).hasSize(1);
-        assertThat(remainingLogs.get(0).getRequestURI()).isEqualTo("/api/logs/2");
+        assertThat(remainingLogs.getFirst().getRequestURI()).isEqualTo("/api/logs/2");
     }
 
     @Test
@@ -48,7 +48,7 @@ class LogRepositoryTest {
         List<Log> remainingLogs = logRepository.findAll();
 
         assertThat(remainingLogs).hasSize(1);
-        assertThat(remainingLogs.get(0).getRequestURI()).isEqualTo("/api/logs/1");
+        assertThat(remainingLogs.getFirst().getRequestURI()).isEqualTo("/api/logs/1");
     }
 
     @Test
