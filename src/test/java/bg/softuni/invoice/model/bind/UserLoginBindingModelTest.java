@@ -64,8 +64,8 @@ class UserLoginBindingModelTest {
 
         assertFalse(violations.isEmpty());
         assertEquals(2, violations.size());
-        assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals(EMAIL_NOT_EMPTY)));
-        assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals(EMAIL_NOT_CORRECT)));
+        assertTrue(violations.stream().anyMatch(v -> EMAIL_NOT_EMPTY.equals(v.getMessage())));
+        assertTrue(violations.stream().anyMatch(v -> EMAIL_NOT_CORRECT.equals(v.getMessage())));
     }
 
     @Test
