@@ -13,12 +13,9 @@
     <properties>
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <java.version>25</java.version>
         <spring-boot.version>4.2.0</spring-boot.version>
         <modelmapper.version>3.2.8</modelmapper.version>
         <cloudinary-http5.version>2.6.0</cloudinary-http5.version>
-        <mysql-connector-j.version>26.10.0</mysql-connector-j.version>
-        <postgresql.version>42.7.15</postgresql.version>
         <jacoco.version>0.8.16</jacoco.version>
         <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
         <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
@@ -27,7 +24,6 @@
         <rewrite-spring.version>6.37.1</rewrite-spring.version>
         <rewrite-static-analysis.version>2.41.1</rewrite-static-analysis.version>
         <lombok.version>1.18.48</lombok.version>
-        <sonar.organization>mark79-github</sonar.organization>
     </properties>
 
     <dependencyManagement>
@@ -120,7 +116,6 @@
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>${lombok.version}</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>
