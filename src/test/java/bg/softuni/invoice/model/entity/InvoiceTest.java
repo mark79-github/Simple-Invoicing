@@ -88,7 +88,7 @@ class InvoiceTest {
     @ParameterizedTest
     @ValueSource(doubles = {0.00, -50.00})
     void totalValue_withZeroOrNegativeValue_shouldFailValidation(double value) {
-        invoice.setTotalValue(new BigDecimal(value));
+        invoice.setTotalValue(BigDecimal.valueOf(value));
 
         Set<ConstraintViolation<Invoice>> violations = validator.validate(invoice);
 
