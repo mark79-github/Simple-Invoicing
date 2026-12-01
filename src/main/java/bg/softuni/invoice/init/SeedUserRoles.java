@@ -16,7 +16,7 @@ public class SeedUserRoles {
 
     private final RoleService roleService;
 
-    private boolean seedInitialized = false;
+    private boolean seedInitialized;
 
     @EventListener
     public void seed(ContextRefreshedEvent event) {
