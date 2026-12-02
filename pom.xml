@@ -23,7 +23,6 @@
         <rewrite-migrate-java.version>3.42.1</rewrite-migrate-java.version>
         <rewrite-spring.version>6.37.1</rewrite-spring.version>
         <rewrite-static-analysis.version>2.41.1</rewrite-static-analysis.version>
-        <lombok.version>1.18.48</lombok.version>
     </properties>
 
     <dependencyManagement>
