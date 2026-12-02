@@ -14,6 +14,10 @@
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <spring-boot.version>4.2.0</spring-boot.version>
+        <!-- Override Spring Boot dependency management to fix reported embedded Tomcat vulnerabilities. -->
+        <tomcat.version>11.0.29</tomcat.version>
+        <!-- Override Spring Boot dependency management to fix reported PostgreSQL JDBC vulnerabilities. -->
+        <postgresql.version>42.7.15</postgresql.version>
         <modelmapper.version>3.2.8</modelmapper.version>
         <cloudinary-http5.version>2.6.0</cloudinary-http5.version>
         <jacoco.version>0.8.16</jacoco.version>
@@ -33,6 +37,21 @@
                 <version>${spring-boot.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.tomcat.embed</groupId>
+                <artifactId>tomcat-embed-core</artifactId>
+                <version>${tomcat.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.tomcat.embed</groupId>
+                <artifactId>tomcat-embed-el</artifactId>
+                <version>${tomcat.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.tomcat.embed</groupId>
+                <artifactId>tomcat-embed-websocket</artifactId>
+                <version>${tomcat.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -80,6 +99,7 @@
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
+            <version>${postgresql.version}</version>
             <scope>runtime</scope>
         </dependency>
         <dependency>
