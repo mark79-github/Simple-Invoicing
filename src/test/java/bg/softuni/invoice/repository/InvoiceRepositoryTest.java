@@ -26,15 +26,11 @@ class InvoiceRepositoryTest {
     private Company sender;
     private Company receiver;
 
-    private final InvoiceRepository invoiceRepository;
-
-    private final EntityManager entityManager;
+    @Autowired
+    private InvoiceRepository invoiceRepository;
 
     @Autowired
-    public InvoiceRepositoryTest(InvoiceRepository invoiceRepository, EntityManager entityManager) {
-        this.invoiceRepository = invoiceRepository;
-        this.entityManager = entityManager;
-    }
+    private EntityManager entityManager;
 
     @BeforeEach
     void setup() {

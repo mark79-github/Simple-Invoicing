@@ -34,7 +34,10 @@ class ItemEditBindingModelTest {
     private ItemEditBindingModel model;
 
     @Mock
-    private MultipartFile validImageFile, newImageFile;
+    private MultipartFile validImageFile;
+
+    @Mock
+    private MultipartFile newImageFile;
 
     @BeforeAll
     static void setupValidatorFactory() {

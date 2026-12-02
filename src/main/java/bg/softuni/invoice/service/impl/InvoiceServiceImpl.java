@@ -44,7 +44,7 @@ public class InvoiceServiceImpl implements InvoiceService {
         company = this.modelMapper.map(invoiceServiceModel.getReceiver(), Company.class);
         invoice.setReceiver(company);
 
-        if (invoiceServiceModel.getPaymentType().name().equals("CASH")) {
+        if ("CASH".equals(invoiceServiceModel.getPaymentType().name())) {
             invoice.setStatusType(StatusType.COMPLETE);
         } else {
             invoice.setStatusType(StatusType.AWAIT);

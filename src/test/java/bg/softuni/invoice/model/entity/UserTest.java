@@ -104,8 +104,8 @@ class UserTest {
 
         assertFalse(violations.isEmpty());
         assertEquals(2, violations.size());
-        assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals(FIRST_NAME_MIN_LENGTH)));
-        assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals(FIRST_NAME_FIRST_LETTER_UPPERCASE)));
+        assertTrue(violations.stream().anyMatch(v -> FIRST_NAME_MIN_LENGTH.equals(v.getMessage())));
+        assertTrue(violations.stream().anyMatch(v -> FIRST_NAME_FIRST_LETTER_UPPERCASE.equals(v.getMessage())));
     }
 
     // LastName tests
@@ -136,8 +136,8 @@ class UserTest {
 
         assertFalse(violations.isEmpty());
         assertEquals(2, violations.size());
-        assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals(LAST_NAME_MIN_LENGTH)));
-        assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals(LAST_NAME_FIRST_LETTER_UPPERCASE)));
+        assertTrue(violations.stream().anyMatch(v -> LAST_NAME_MIN_LENGTH.equals(v.getMessage())));
+        assertTrue(violations.stream().anyMatch(v -> LAST_NAME_FIRST_LETTER_UPPERCASE.equals(v.getMessage())));
     }
 
     // Password tests

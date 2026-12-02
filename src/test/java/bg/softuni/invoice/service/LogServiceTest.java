@@ -16,8 +16,6 @@ import java.time.LocalDateTime;
 
 import static org.mockito.ArgumentMatchers.isA;
 import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.any;
-import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
@@ -47,8 +45,6 @@ class LogServiceTest {
 
     @Test
     void deleteAllLogsByDateTimeIsBefore() {
-
-        doNothing().when(logRepository).deleteAllByDateTimeIsBefore(any(LocalDateTime.class));
 
         LocalDateTime localDateTime = LocalDateTime.now();
         logService.deleteAllLogsByDateTimeIsBefore(localDateTime);

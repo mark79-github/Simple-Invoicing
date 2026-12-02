@@ -13,7 +13,6 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.attribute.FileAttribute;
 import java.nio.file.attribute.PosixFilePermission;
 import java.nio.file.attribute.PosixFilePermissions;
@@ -57,8 +56,8 @@ public class CloudinaryServiceImpl implements CloudinaryService {
             Path tempFile = Files.createTempFile(TEMP_FILE_PREFIX, null, attr);
             return tempFile.toFile();
         } else {
-            String currentDir = Paths.get("").toAbsolutePath().toString();
-            Path tempDir = Paths.get(currentDir + TEMP_FOLDER);
+            String currentDir = Path.of("").toAbsolutePath().toString();
+            Path tempDir = Path.of(currentDir + TEMP_FOLDER);
 
             if (Files.notExists(tempDir)) {
                 Files.createDirectory(tempDir);
