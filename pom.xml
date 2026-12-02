@@ -14,16 +14,20 @@
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <spring-boot.version>4.2.0</spring-boot.version>
+        <!-- Override Spring Boot dependency management to fix reported embedded Tomcat vulnerabilities. -->
+        <tomcat.version>11.0.29</tomcat.version>
+        <!-- Override Spring Boot dependency management to fix reported PostgreSQL JDBC vulnerabilities. -->
+        <postgresql.version>42.7.15</postgresql.version>
         <modelmapper.version>3.2.8</modelmapper.version>
         <cloudinary-http5.version>2.6.0</cloudinary-http5.version>
         <jacoco.version>0.8.16</jacoco.version>
         <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
         <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
+        <sonar-maven-plugin.version>5.9.0.7382</sonar-maven-plugin.version>
         <rewrite-maven-plugin.version>6.46.1</rewrite-maven-plugin.version>
         <rewrite-migrate-java.version>3.42.1</rewrite-migrate-java.version>
         <rewrite-spring.version>6.37.1</rewrite-spring.version>
         <rewrite-static-analysis.version>2.41.1</rewrite-static-analysis.version>
-        <lombok.version>1.18.48</lombok.version>
     </properties>
 
     <dependencyManagement>
@@ -34,6 +38,21 @@
                 <version>${spring-boot.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.tomcat.embed</groupId>
+                <artifactId>tomcat-embed-core</artifactId>
+                <version>${tomcat.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.tomcat.embed</groupId>
+                <artifactId>tomcat-embed-el</artifactId>
+                <version>${tomcat.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.tomcat.embed</groupId>
+                <artifactId>tomcat-embed-websocket</artifactId>
+                <version>${tomcat.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -81,6 +100,7 @@
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
+            <version>${postgresql.version}</version>
             <scope>runtime</scope>
         </dependency>
         <dependency>
@@ -175,6 +195,11 @@
                         </goals>
                     </execution>
                 </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.sonarsource.scanner.maven</groupId>
+                <artifactId>sonar-maven-plugin</artifactId>
+                <version>${sonar-maven-plugin.version}</version>
             </plugin>
             <plugin>
                 <groupId>org.openrewrite.maven</groupId>

@@ -29,6 +29,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -65,7 +66,7 @@ public class InvoiceController {
             if (!cart.isEmpty()) {
                 invoiceAddBindingModel.setTotalValue((BigDecimal) httpSession.getAttribute("totalPrice"));
             }
-            invoiceAddBindingModel.setDate(LocalDate.now());
+            invoiceAddBindingModel.setDate(LocalDate.now(ZoneId.systemDefault()));
             model.addAttribute(INVOICE_ADD_BINDING_MODEL, invoiceAddBindingModel);
 
             List<CompanyViewSelectModel> senderCompany = this.companyService.getSupplierCompany(true)

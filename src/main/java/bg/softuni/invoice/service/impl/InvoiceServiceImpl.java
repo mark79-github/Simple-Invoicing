@@ -18,6 +18,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -58,7 +59,7 @@ public class InvoiceServiceImpl implements InvoiceService {
         User user = this.modelMapper.map(userServiceModel, User.class);
         invoice.setUser(user);
 
-        invoice.setCreatedOn(LocalDateTime.now());
+        invoice.setCreatedOn(LocalDateTime.now(ZoneId.systemDefault()));
 
         Set<Sale> sales = invoiceServiceModel.getSales()
                 .stream()
