@@ -4,7 +4,6 @@ import bg.softuni.invoice.web.annotation.PageTitle;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.ModelAndView;
 
@@ -13,6 +12,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -29,7 +29,7 @@ class TitleInterceptorTest {
         HttpServletResponse response = createMockResponse();
         ModelAndView modelAndView = createModelAndView(EXAMPLE_VIEW);
 
-        PageTitle pageTitleAnnotation = Mockito.mock(PageTitle.class);
+        PageTitle pageTitleAnnotation = mock(PageTitle.class);
         when(pageTitleAnnotation.value()).thenReturn("testTitle");
         HandlerMethod handlerMethod = createMockHandlerMethodWithAnnotation(pageTitleAnnotation);
 
@@ -59,7 +59,7 @@ class TitleInterceptorTest {
         HttpServletResponse response = createMockResponse();
         ModelAndView modelAndView = createModelAndView(REDIRECT_HOME_VIEW);
 
-        HandlerMethod handlerMethod = Mockito.mock(HandlerMethod.class);
+        HandlerMethod handlerMethod = mock(HandlerMethod.class);
 
         TitleInterceptor interceptor = new TitleInterceptor();
         interceptor.postHandle(request, response, handlerMethod, modelAndView);
@@ -74,7 +74,7 @@ class TitleInterceptorTest {
 
         ModelAndView modelAndView = new ModelAndView();
         modelAndView.setViewName(null);
-        HandlerMethod handlerMethod = Mockito.mock(HandlerMethod.class);
+        HandlerMethod handlerMethod = mock(HandlerMethod.class);
 
         TitleInterceptor interceptor = new TitleInterceptor();
         interceptor.postHandle(request, response, handlerMethod, modelAndView);
@@ -87,7 +87,7 @@ class TitleInterceptorTest {
         HttpServletRequest request = createMockRequest();
         HttpServletResponse response = createMockResponse();
 
-        HandlerMethod handlerMethod = Mockito.mock(HandlerMethod.class);
+        HandlerMethod handlerMethod = mock(HandlerMethod.class);
 
         TitleInterceptor interceptor = new TitleInterceptor();
 
@@ -100,9 +100,9 @@ class TitleInterceptorTest {
         HttpServletRequest request = createMockRequest();
         HttpServletResponse response = createMockResponse();
 
-        ModelAndView modelAndView = Mockito.mock(ModelAndView.class);
+        ModelAndView modelAndView = mock(ModelAndView.class);
         when(modelAndView.hasView()).thenReturn(false);
-        HandlerMethod handlerMethod = Mockito.mock(HandlerMethod.class);
+        HandlerMethod handlerMethod = mock(HandlerMethod.class);
 
         TitleInterceptor interceptor = new TitleInterceptor();
         interceptor.postHandle(request, response, handlerMethod, modelAndView);
@@ -112,11 +112,11 @@ class TitleInterceptorTest {
 
 
     private HttpServletRequest createMockRequest() {
-        return Mockito.mock(HttpServletRequest.class);
+        return mock(HttpServletRequest.class);
     }
 
     private HttpServletResponse createMockResponse() {
-        return Mockito.mock(HttpServletResponse.class);
+        return mock(HttpServletResponse.class);
     }
 
     private ModelAndView createModelAndView(String viewName) {
@@ -124,7 +124,7 @@ class TitleInterceptorTest {
     }
 
     private HandlerMethod createMockHandlerMethodWithAnnotation(PageTitle annotation) {
-        HandlerMethod handlerMethod = Mockito.mock(HandlerMethod.class);
+        HandlerMethod handlerMethod = mock(HandlerMethod.class);
         when(handlerMethod.getMethodAnnotation(PageTitle.class)).thenReturn(annotation);
         return handlerMethod;
     }
