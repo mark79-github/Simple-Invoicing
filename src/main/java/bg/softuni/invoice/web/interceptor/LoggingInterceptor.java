@@ -12,6 +12,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 import static bg.softuni.invoice.constant.GlobalConstants.ANONYMOUS_USER_USERNAME;
 
@@ -32,7 +33,7 @@ public class LoggingInterceptor implements HandlerInterceptor {
 
         if (!PathRequest.toStaticResources().atCommonLocations().matches(request)) {
             UserServiceModel userServiceModel = this.userService.getUserByName(username).orElse(null);
-            this.logService.createLog(new LogServiceModel(requestURI, method, LocalDateTime.now(), userServiceModel));
+            this.logService.createLog(new LogServiceModel(requestURI, method, LocalDateTime.now(ZoneId.systemDefault()), userServiceModel));
         }
 
         return true;

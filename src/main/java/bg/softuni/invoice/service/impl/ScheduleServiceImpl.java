@@ -11,6 +11,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -38,7 +39,7 @@ public class ScheduleServiceImpl implements ScheduleService {
     @Override
     @Scheduled(cron = "0 */5 * ? * *")
     public void deleteLogs() {
-        LocalDateTime localDateTime = LocalDateTime.now().minusMinutes(5);
+        LocalDateTime localDateTime = LocalDateTime.now(ZoneId.systemDefault()).minusMinutes(5);
         logService.deleteAllLogsByDateTimeIsBefore(localDateTime);
     }
 
