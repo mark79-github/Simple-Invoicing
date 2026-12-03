@@ -3,7 +3,6 @@ package bg.softuni.invoice.web.controller;
 import bg.softuni.invoice.model.bind.UserProfileBindingModel;
 import bg.softuni.invoice.model.bind.UserRegisterBindingModel;
 import bg.softuni.invoice.model.entity.User;
-import bg.softuni.invoice.model.service.RoleServiceModel;
 import bg.softuni.invoice.model.service.UserServiceModel;
 import bg.softuni.invoice.model.view.UserViewModel;
 import bg.softuni.invoice.service.UserService;
@@ -26,9 +25,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.Comparator;
-import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 import static bg.softuni.invoice.constant.ErrorMsg.USERNAME_NOT_FOUND;
 
@@ -152,20 +148,7 @@ public class UserController {
     @PreAuthorize("hasRole('ROOT')")
     public String allUsers(Model model) {
 
-        List<UserViewModel> users = this.userService.getAllUsers()
-                .stream()
-                .map(userServiceModel -> {
-                    UserViewModel userViewModel = this.modelMapper.map(userServiceModel, UserViewModel.class);
-                    Set<String> authorities = userServiceModel.getAuthorities()
-                            .stream()
-                            .map(RoleServiceModel::getAuthority)
-                            .collect(Collectors.toSet());
-                    userViewModel.setAuthorities(authorities);
-                    return userViewModel;
-                })
-                .toList();
-
-        model.addAttribute("users", users);
+        model.addAttribute("users", this.userService.getAllUsers());
         model.addAttribute("comparator", Comparator.comparing(UserViewModel::getUsername));
 
         return "user/all";
