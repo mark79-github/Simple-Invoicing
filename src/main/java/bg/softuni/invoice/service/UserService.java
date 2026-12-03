@@ -1,6 +1,7 @@
 package bg.softuni.invoice.service;
 
 import bg.softuni.invoice.model.service.UserServiceModel;
+import bg.softuni.invoice.model.view.UserViewModel;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.userdetails.UserDetailsService;
 
@@ -10,7 +11,7 @@ import java.util.Optional;
 public interface UserService extends UserDetailsService {
     void registerUser(UserServiceModel userServiceModel);
 
-    List<UserServiceModel> getAllUsers();
+    List<UserViewModel> getAllUsers();
 
     void editUserData(UserServiceModel userServiceModel);
 
