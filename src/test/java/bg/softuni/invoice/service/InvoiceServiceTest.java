@@ -17,6 +17,7 @@ import bg.softuni.invoice.service.impl.InvoiceServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Spy;
@@ -191,5 +192,32 @@ class InvoiceServiceTest {
 
         invoiceService.addInvoice(invoiceServiceModel, username);
         verify(invoiceRepository, times(1)).saveAndFlush(isA(Invoice.class));
+    }
+
+    @Test
+    void addInvoice_cashPaymentSavesCompleteStatus() {
+        assertSavedStatus(PaymentType.CASH, StatusType.AWAIT, StatusType.COMPLETE);
+    }
+
+    @Test
+    void addInvoice_transferPaymentSavesAwaitStatus() {
+        assertSavedStatus(PaymentType.TRANSFER, StatusType.COMPLETE, StatusType.AWAIT);
+    }
+
+    private void assertSavedStatus(PaymentType paymentType, StatusType initialStatus, StatusType expectedStatus) {
+        String username = "admin@admin.com";
+        InvoiceServiceModel model = new InvoiceServiceModel();
+        model.setSender(new CompanyServiceModel());
+        model.setReceiver(new CompanyServiceModel());
+        model.setPaymentType(paymentType);
+        model.setStatusType(initialStatus);
+        model.setSales(new HashSet<>());
+        doReturn(Optional.of(new UserServiceModel())).when(userService).getUserByName(username);
+
+        invoiceService.addInvoice(model, username);
+
+        ArgumentCaptor<Invoice> savedInvoice = ArgumentCaptor.forClass(Invoice.class);
+        verify(invoiceRepository).saveAndFlush(savedInvoice.capture());
+        assertThat(savedInvoice.getValue().getStatusType()).isEqualTo(expectedStatus);
     }
 }
