@@ -120,9 +120,9 @@ class RoleServiceImplTest {
 
     @Test
     void testAddRole_ShouldSaveRole() {
-        Role role = new Role(ADMIN.getType());
+        Role adminRole = new Role(ADMIN.getType());
 
-        roleService.addRole(role);
+        roleService.addRole(adminRole);
 
         ArgumentCaptor<Role> roleCaptor = ArgumentCaptor.forClass(Role.class);
         verify(roleRepository, times(1)).saveAndFlush(roleCaptor.capture());
@@ -158,8 +158,8 @@ class RoleServiceImplTest {
     @Test
     void testGetRoleByName_ShouldReturnRoleWhenFound() {
         String roleName = ADMIN.getType();
-        Role role = new Role(roleName);
-        when(roleRepository.findByAuthority(roleName)).thenReturn(Optional.of(role));
+        Role adminRole = new Role(roleName);
+        when(roleRepository.findByAuthority(roleName)).thenReturn(Optional.of(adminRole));
 
         Role result = roleService.getRoleByName(roleName);
 
