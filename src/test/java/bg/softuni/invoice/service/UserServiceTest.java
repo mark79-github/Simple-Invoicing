@@ -4,6 +4,7 @@ import bg.softuni.invoice.exception.UserNotFoundException;
 import bg.softuni.invoice.model.entity.Role;
 import bg.softuni.invoice.model.entity.User;
 import bg.softuni.invoice.model.service.UserServiceModel;
+import bg.softuni.invoice.model.view.UserViewModel;
 import bg.softuni.invoice.repository.UserRepository;
 import bg.softuni.invoice.service.impl.UserServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
@@ -112,11 +113,26 @@ class UserServiceTest {
     @Test
     void getAllUsers_shouldReturnUserCorrectly() {
 
+        user.setAuthorities(Set.of(role, new Role("ROLE_USER")));
+        user.setEnabled(true);
         doReturn(List.of(user)).when(userRepository).findAll();
 
-        List<UserServiceModel> users = userService.getAllUsers();
+        List<UserViewModel> users = userService.getAllUsers();
 
-        assertThat(users).hasSize(1).isInstanceOf(List.class);
+        assertThat(users).hasSize(1);
+        assertThat(users.getFirst().getId()).isEqualTo(ID);
+        assertThat(users.getFirst().getUsername()).isEqualTo(USER_NAME);
+        assertThat(users.getFirst().getFirstName()).isEqualTo("Admin");
+        assertThat(users.getFirst().getLastName()).isEqualTo("Admin");
+        assertThat(users.getFirst().isEnabled()).isTrue();
+        assertThat(users.getFirst().getAuthorities()).containsExactlyInAnyOrder("MOCKED_ROLE", "ROLE_USER");
+    }
+
+    @Test
+    void getAllUsers_shouldReturnEmptyListWhenNoUsersExist() {
+        doReturn(List.of()).when(userRepository).findAll();
+
+        assertThat(userService.getAllUsers()).isEmpty();
     }
 
     @Test
