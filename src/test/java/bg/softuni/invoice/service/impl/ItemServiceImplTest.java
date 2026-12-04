@@ -1,11 +1,10 @@
-package bg.softuni.invoice.service;
+package bg.softuni.invoice.service.impl;
 
 import bg.softuni.invoice.exception.ItemNotFoundException;
 import bg.softuni.invoice.model.entity.Item;
 import bg.softuni.invoice.model.enumerated.VatValue;
 import bg.softuni.invoice.model.service.ItemServiceModel;
 import bg.softuni.invoice.repository.ItemRepository;
-import bg.softuni.invoice.service.impl.ItemServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -34,7 +33,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-class ItemServiceTest {
+class ItemServiceImplTest {
 
     private static final String NON_EXISTING_ITEM_ID = UUID.randomUUID().toString();
 

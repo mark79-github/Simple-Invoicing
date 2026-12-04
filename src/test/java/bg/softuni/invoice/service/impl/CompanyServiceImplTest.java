@@ -1,11 +1,10 @@
-package bg.softuni.invoice.service;
+package bg.softuni.invoice.service.impl;
 
 
 import bg.softuni.invoice.exception.CompanyNotFoundException;
 import bg.softuni.invoice.model.entity.Company;
 import bg.softuni.invoice.model.service.CompanyServiceModel;
 import bg.softuni.invoice.repository.CompanyRepository;
-import bg.softuni.invoice.service.impl.CompanyServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -32,7 +31,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
-class CompanyServiceTest {
+class CompanyServiceImplTest {
 
     private static final String NON_EXISTING_COMPANY = UUID.randomUUID().toString();
 

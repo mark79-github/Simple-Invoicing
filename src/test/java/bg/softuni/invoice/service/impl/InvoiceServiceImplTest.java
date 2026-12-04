@@ -1,4 +1,4 @@
-package bg.softuni.invoice.service;
+package bg.softuni.invoice.service.impl;
 
 import bg.softuni.invoice.exception.InvoiceNotFoundException;
 import bg.softuni.invoice.model.entity.Company;
@@ -13,7 +13,7 @@ import bg.softuni.invoice.model.service.CompanyServiceModel;
 import bg.softuni.invoice.model.service.InvoiceServiceModel;
 import bg.softuni.invoice.model.service.UserServiceModel;
 import bg.softuni.invoice.repository.InvoiceRepository;
-import bg.softuni.invoice.service.impl.InvoiceServiceImpl;
+import bg.softuni.invoice.service.UserService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -48,7 +48,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
-class InvoiceServiceTest {
+class InvoiceServiceImplTest {
 
     private static final String INVOICE_NON_EXISTING = UUID.randomUUID().toString();
     private static final String USER_ID = UUID.randomUUID().toString();
@@ -62,6 +62,7 @@ class InvoiceServiceTest {
     private InvoiceRepository invoiceRepository;
 
     @Spy
+    @SuppressWarnings("unused")
     private ModelMapper modelMapper;
 
     @Mock

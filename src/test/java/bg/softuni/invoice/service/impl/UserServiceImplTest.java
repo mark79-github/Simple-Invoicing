@@ -1,4 +1,4 @@
-package bg.softuni.invoice.service;
+package bg.softuni.invoice.service.impl;
 
 import bg.softuni.invoice.exception.UserNotFoundException;
 import bg.softuni.invoice.model.entity.Role;
@@ -6,7 +6,7 @@ import bg.softuni.invoice.model.entity.User;
 import bg.softuni.invoice.model.service.UserServiceModel;
 import bg.softuni.invoice.model.view.UserViewModel;
 import bg.softuni.invoice.repository.UserRepository;
-import bg.softuni.invoice.service.impl.UserServiceImpl;
+import bg.softuni.invoice.service.RoleService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -37,7 +37,7 @@ import static org.mockito.Mockito.verify;
 
 
 @ExtendWith(MockitoExtension.class)
-class UserServiceTest {
+class UserServiceImplTest {
 
     private static final String ID = UUID.randomUUID().toString();
     private static final String USER_NAME = "admin@admin.com";

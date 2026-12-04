@@ -4,7 +4,6 @@ import bg.softuni.invoice.model.bind.UserProfileBindingModel;
 import bg.softuni.invoice.model.entity.User;
 import bg.softuni.invoice.model.service.UserServiceModel;
 import bg.softuni.invoice.repository.UserRepository;
-import bg.softuni.invoice.service.RoleService;
 import bg.softuni.invoice.service.UserService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
@@ -45,9 +44,6 @@ class UserControllerTest {
 
     @Autowired
     private UserRepository userRepository;
-
-    @Autowired
-    private RoleService roleService;
 
     @Mock
     private UserService service;
