@@ -1,9 +1,10 @@
 package bg.softuni.invoice.service.impl;
 
 import bg.softuni.invoice.exception.UserNotFoundException;
+import bg.softuni.invoice.model.entity.Role;
 import bg.softuni.invoice.model.entity.User;
-import bg.softuni.invoice.model.service.RoleServiceModel;
 import bg.softuni.invoice.model.service.UserServiceModel;
+import bg.softuni.invoice.model.view.UserViewModel;
 import bg.softuni.invoice.repository.UserRepository;
 import bg.softuni.invoice.service.RoleService;
 import bg.softuni.invoice.service.UserService;
@@ -16,7 +17,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 import static bg.softuni.invoice.constant.ErrorMsg.USERNAME_NOT_FOUND;
@@ -47,17 +47,19 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public List<UserServiceModel> getAllUsers() {
-        return this.userRepository.findAll()
-                .stream()
+    public List<UserViewModel> getAllUsers() {
+        return this.userRepository.findAll().stream()
                 .map(user -> {
-                    UserServiceModel userServiceModel = this.modelMapper.map(user, UserServiceModel.class);
-                    Set<RoleServiceModel> authorities = user.getAuthorities()
-                            .stream()
-                            .map(role -> this.modelMapper.map(role, RoleServiceModel.class))
-                            .collect(Collectors.toSet());
-                    userServiceModel.setAuthorities(authorities);
-                    return userServiceModel;
+                    UserViewModel view = new UserViewModel();
+                    view.setId(user.getId());
+                    view.setUsername(user.getUsername());
+                    view.setFirstName(user.getFirstName());
+                    view.setLastName(user.getLastName());
+                    view.setEnabled(user.isEnabled());
+                    view.setAuthorities(user.getAuthorities().stream()
+                            .map(Role::getAuthority)
+                            .collect(Collectors.toSet()));
+                    return view;
                 })
                 .toList();
     }
