@@ -1,9 +1,8 @@
-package bg.softuni.invoice.service;
+package bg.softuni.invoice.service.impl;
 
 import bg.softuni.invoice.model.entity.Log;
 import bg.softuni.invoice.model.service.LogServiceModel;
 import bg.softuni.invoice.repository.LogRepository;
-import bg.softuni.invoice.service.impl.LogServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -20,7 +19,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
-class LogServiceTest {
+class LogServiceImplTest {
 
     private Log log;
 
