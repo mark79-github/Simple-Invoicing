@@ -98,10 +98,11 @@ class CloudinaryServiceImplTest {
 
     @Test
     void testUploadImage_shouldCleanUp_whenResponseHasNoUrl() throws IOException {
+        MultipartFile multipartFile = createMockMultipartFile();
         when(cloudinary.uploader()).thenReturn(uploader);
         when(uploader.upload(any(), any())).thenReturn(Map.of());
 
-        assertThrows(NullPointerException.class, () -> cloudinaryService.uploadImage(createMockMultipartFile()));
+        assertThrows(NullPointerException.class, () -> cloudinaryService.uploadImage(multipartFile));
         ArgumentCaptor<File> file = ArgumentCaptor.forClass(File.class);
         verify(uploader).upload(file.capture(), any());
         assertThat(file.getValue()).doesNotExist();
@@ -110,5 +111,4 @@ class CloudinaryServiceImplTest {
     private MultipartFile createMockMultipartFile() {
         return new MockMultipartFile("sourceFile.tmp", MOCK_FILE_CONTENT.getBytes());
     }
-
 }
