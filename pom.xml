@@ -15,7 +15,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <spring-boot.version>4.2.0</spring-boot.version>
         <!-- Override Spring Boot dependency management to fix reported embedded Tomcat vulnerabilities. -->
-        <tomcat.version>11.0.29</tomcat.version>
+        <tomcat.version>11.0.30</tomcat.version>
         <!-- Override Spring Boot dependency management to fix reported PostgreSQL JDBC vulnerabilities. -->
         <postgresql.version>42.7.15</postgresql.version>
         <modelmapper.version>3.2.8</modelmapper.version>
