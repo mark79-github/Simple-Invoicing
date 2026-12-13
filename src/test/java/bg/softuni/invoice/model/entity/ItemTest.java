@@ -32,7 +32,7 @@ class ItemTest {
         item = new Item();
         item.setName("Product X");
         item.setPrice(new BigDecimal("15.99"));
-        item.setImageUrl("http://example.com/image.png");
+        item.setImageUrl("https://example.com/image.png");
         item.setVatValue(VatValue.TWENTY);
     }
 
@@ -104,12 +104,12 @@ class ItemTest {
     // Image URL tests
     @Test
     void imageUrl_withValidValue_shouldPassValidation() {
-        item.setImageUrl("http://example.com/image.png");
+        item.setImageUrl("https://example.com/image.png");
 
         Set<ConstraintViolation<Item>> violations = validator.validate(item);
 
         assertTrue(violations.isEmpty());
-        assertEquals("http://example.com/image.png", item.getImageUrl());
+        assertEquals("https://example.com/image.png", item.getImageUrl());
     }
 
     @Test

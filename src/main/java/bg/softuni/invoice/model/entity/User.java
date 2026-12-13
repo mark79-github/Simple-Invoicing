@@ -15,6 +15,7 @@ import jakarta.validation.constraints.Pattern;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.validator.constraints.Length;
+import org.jspecify.annotations.NullMarked;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Set;
@@ -76,11 +77,13 @@ public class User extends BaseEntity implements UserDetails {
     private boolean credentialsNonExpired;
 
     @Override
+    @NullMarked
     public Set<Role> getAuthorities() {
         return authorities;
     }
 
     @Override
+    @NullMarked
     public String getUsername() {
         return username;
     }
@@ -88,21 +91,6 @@ public class User extends BaseEntity implements UserDetails {
     @Override
     public String getPassword() {
         return password;
-    }
-
-    @Override
-    public boolean isAccountNonExpired() {
-        return true;
-    }
-
-    @Override
-    public boolean isAccountNonLocked() {
-        return true;
-    }
-
-    @Override
-    public boolean isCredentialsNonExpired() {
-        return true;
     }
 
     @Override

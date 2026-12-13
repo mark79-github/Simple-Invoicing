@@ -59,7 +59,7 @@ This educational project demonstrates user management, company handling, and aut
 
 ### 🔐 **Roles & Users**
 
-- 3 role types: `ADMIN`, `ROUTE`, `USER`
+- Three role types: `ADMIN`, `ROUTE`, `USER`
 - The first user gets full admin rights
 - New users need admin approval
 - Role-based access control

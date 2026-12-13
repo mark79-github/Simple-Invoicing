@@ -9,6 +9,7 @@ import bg.softuni.invoice.repository.UserRepository;
 import bg.softuni.invoice.service.RoleService;
 import bg.softuni.invoice.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NullMarked;
 import org.modelmapper.ModelMapper;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -128,6 +129,7 @@ public class UserServiceImpl implements UserService {
 
 
     @Override
+    @NullMarked
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         return this.userRepository
                 .findByUsername(username)
