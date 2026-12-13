@@ -10,10 +10,11 @@ $(document).ready(function () {
                 '<tr>' +
                 '<td>' + log.requestURI + '</td>' +
                 '<td>' + log.method + '</td>' +
-                '<td>' + new Date(log.dateTime).toLocaleString()  + '</td>' +
+                '<td>' + new Date(log.dateTime).toLocaleString() + '</td>' +
                 '<td>' + (log.user === null ? 'anonymous' : log.user.firstName + ' ' + log.user.lastName) + '</td>' +
                 '</tr>';
             $('.data-container').append(tableRow);
-        }));
+        }))
+        .catch((error) => console.error('Failed to load logs:', error));
 });
 

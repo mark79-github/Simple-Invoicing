@@ -15,15 +15,16 @@ $(document).ready(function () {
                 '<td>' + invoice.receiver.name + '</td>' +
                 '<td>' + (invoice.paymentType === 'CASH' ? 'Cash' : 'Transfer') + '</td>' +
                 '<td>' + (invoice.statusType === 'COMPLETE' ?
-                'Complete' :
-                '<button class="status-btn" data-invoice-id="' + invoice.id + '">change</button>') + '</td>' +
+                    'Complete' :
+                    '<button class="status-btn" data-invoice-id="' + invoice.id + '">change</button>') + '</td>' +
                 '<td>' + new Date(invoice.createdOn).toLocaleString() + '</td>' +
                 '<td>' +
                 '<button class="invoice-btn" data-invoice-id="' + invoice.id + '">show items</button>' +
                 '</td>' +
                 '</tr>';
             $('.data-container').append(tableRow);
-        }));
+        }))
+        .catch((error) => console.error('Failed to load invoices:', error));
 });
 
 $('body').on('click', 'button.invoice-btn', function () {
@@ -55,11 +56,10 @@ $('body').on('click', 'button.invoice-btn', function () {
                 '</tr>';
 
             $('.sales-container').append(tableRow);
-        }));
+        }))
+        .catch((error) => console.error('Failed to load sales:', error));
 
-});
-
-$('body').on('click', 'button.status-btn', function () {
+}).on('click', 'button.status-btn', function () {
 
     let invoiceId = $(this).data('invoice-id');
     let clickedBtn = $(this);
