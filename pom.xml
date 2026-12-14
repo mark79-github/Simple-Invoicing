@@ -5,7 +5,7 @@
 
     <groupId>bg.softuni</groupId>
     <artifactId>invoice</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <packaging>war</packaging>
     <name>Simple-Invoicing</name>
     <description>Final Project – Spring Boot Advanced – May 2024</description>
@@ -23,7 +23,7 @@
         <jacoco.version>0.8.16</jacoco.version>
         <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
         <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
-        <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
+        <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
         <sonar-maven-plugin.version>5.9.0.7382</sonar-maven-plugin.version>
         <rewrite-maven-plugin.version>6.46.1</rewrite-maven-plugin.version>
         <rewrite-migrate-java.version>3.42.1</rewrite-migrate-java.version>
