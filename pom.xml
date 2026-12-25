@@ -19,7 +19,7 @@
         <!-- Override Spring Boot dependency management to fix reported PostgreSQL JDBC vulnerabilities. -->
         <postgresql.version>42.7.15</postgresql.version>
         <modelmapper.version>3.2.8</modelmapper.version>
-        <cloudinary-http5.version>2.7.0</cloudinary-http5.version>
+        <cloudinary-http5.version>2.8.0</cloudinary-http5.version>
         <jacoco.version>0.8.16</jacoco.version>
         <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
         <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
